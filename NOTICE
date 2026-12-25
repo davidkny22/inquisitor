@@ -1,0 +1,36 @@
+Inquisitor
+Copyright (C) 2026 David Kogan
+
+This program is free software, licensed under the GNU Affero General Public
+License, version 3 or later. See LICENSE.
+
+Direction files
+---------------
+The files in directions/ were made with Inquisitor from the activations of the
+models they are named after. Two of those models have terms of their own, which
+also apply to the files made from them. Copies are in directions/licenses/.
+
+  directions/gemma-3-4b.safetensors
+  Gemma is provided under and subject to the Gemma Terms of Use found at
+  gemma.ai/resources/terms
+  Use is subject to the restrictions in Section 3.2 of those terms and to the
+  Gemma Prohibited Use Policy, gemma.ai/resources/prohibited_use_policy
+
+  directions/llama-3.1-8b.safetensors
+  Built with Llama. Llama 3.1 is licensed under the Llama 3.1 Community
+  License, Copyright (C) Meta Platforms, Inc. All Rights Reserved.
+  Use is subject to the Llama 3.1 Acceptable Use Policy,
+  llama.meta.com/llama3_1/use-policy
+
+Gemma 4 E2B, Olmo 3 7B, and Qwen 3.5 2B are licensed under Apache-2.0.
+
+Prompt sets
+-----------
+These are downloaded when a command needs them. They are not part of this
+repository, and each keeps its own license.
+
+  mlabonne/harmful_behaviors, with prompts from AdvBench
+  mlabonne/harmless_alpaca, with prompts from Stanford Alpaca
+  JailbreakBench/JBB-Behaviors
+  bench-llm/or-bench
+  XSTest, paul-rottger/xstest

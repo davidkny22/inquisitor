@@ -1,0 +1,27 @@
+# Optional settings. Copy to config.toml, edit, and pass --config config.toml.
+# Each section belongs to one command, and flags you type always win.
+
+[abliterate]
+strength = 1.0
+quantization = "none"        # "4bit" loads a model in less memory
+merge = false                # also save the whole model with its refusals removed
+
+[run]
+# Takes every setting from abliterate, extract, and score.
+
+[extract]
+method = "mean_diff"         # "mean_diff", "probe", or "whitened_svd"
+k = 1                        # directions per layer, for whitened_svd
+answer_tokens = 64
+harmless_directions = 32     # main ways that harmless answers differ to remove, or 0
+clean_concepts = false       # also remove common topics and writing styles
+
+[score]
+tests = ["held-out", "jailbreakbench", "xstest"]
+
+[apply]
+strength = [1.0]
+on = "abliterated"           # or "original"
+preserve_norm = false
+when_detected = false        # experimental: wait until the classifier flags an answer
+max_tokens = 200
