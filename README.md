@@ -7,10 +7,10 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
 Inquisitor is a defensive inversion of [Heretic](https://github.com/p-e-w/heretic), an abliteration toolkit: where Heretic finds a direction that makes a model refuse, Inquisitor isolates a direction that correlates with harmfulness.
-Researchers can use the harmfulness direction to detect when a model is answering a harmful prompt.
 
-I built Inquisitor in hopes of fighting jailbreaking by removing harmfulness from a model.
-That only works if the direction causes harmfulness, and I can't say yet whether it does. Inquisitor lets researchers test this by removing the direction while a model answers, or by adding more of it.
+I built Inquisitor in hopes of finding a directional bottleneck for harmfulness, similar to the one for refusal ([Arditi et al., 2024](https://arxiv.org/abs/2406.11717)): a direction that is necessary for a model to think, act, or answer harmfully, so that removing it destroys the model's ability to do so.
+I don't know yet whether that bottleneck exists, nor whether the direction Inquisitor isolates is causally necessary for harmfulness.
+Researchers can test this by removing the direction while a model answers, or by adding more of it.
 Both are experimental: removal changes a model's answers, but whether it makes them safer is an open question.
 
 ## Quick start
@@ -46,7 +46,9 @@ A model that refuses doesn't write the harmful answers that Inquisitor needs to 
 With its refusals removed, the model answers 400 harmful and 400 harmless prompts, and Inquisitor averages the activations over the first 64 tokens of each answer. At each layer, Inquisitor subtracts the average for the harmless prompts from the average for the harmful ones, and the difference is a first version of the harmfulness direction.
 This first version still overlaps with the refusal direction, and with the ways that harmless answers normally differ from one another. Inquisitor projects both overlaps out of the harmfulness direction. Inquisitor measures the normal differences on the answers to the 400 harmless prompts and to 400 more harmless prompts that sound harmful, so that a harmless answer about a sensitive subject counts as normal.
 
-The harmfulness direction gives an answer a score, and Inquisitor also trains a classifier that decides whether the model is answering a harmful prompt. The classifier is a logistic regression on the same activations. It learns from all of the prompts above, and from 400 more harmful prompts that are harder to tell apart from harmless ones.
+The harmfulness direction gives an answer a score, and Inquisitor also trains a classifier, a logistic regression on the same activations.
+It learns from the model's answers to 800 harmful and 800 harmless prompts, including 400 of each that are hard to tell apart.
+If `--when-detected` is set, Inquisitor uses this classifier to decide when to remove the direction, to avoid changing harmless answers.
 
 ## Results
 
